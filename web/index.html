@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  <!-- Google Sign-In Client ID for Web -->
+  <meta name="google-signin-client_id" content="702911983175-web.apps.googleusercontent.com">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Law Companion Chatbot">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Law Companion Chatbot</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- JavaScript Voice Speech Recognition Bridge -->
+  <script>
+    window.appSpeech = {
+      recognition: null,
+      isListening: false,
+      start: function(lang, onResult, onError, onEnd) {
+        var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRec) {
+          if (onError) onError("Browser does not support Speech Recognition");
+          return false;
+        }
+        try {
+          if (this.recognition) {
+            try { this.recognition.abort(); } catch(e) {}
+          }
+          var rec = new SpeechRec();
+          this.recognition = rec;
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.lang = lang || "en-US";
+
+          rec.onresult = function(event) {
+            var fullTranscript = "";
+            for (var i = 0; i < event.results.length; i++) {
+              if (event.results[i] && event.results[i][0]) {
+                fullTranscript += event.results[i][0].transcript;
+              }
+            }
+            if (onResult && fullTranscript) {
+              onResult(fullTranscript);
+            }
+          };
+
+          rec.onerror = function(event) {
+            console.log("Speech recognition error:", event.error);
+            if (onError) onError(event.error || "speech_error");
+          };
+
+          rec.onend = function() {
+            window.appSpeech.isListening = false;
+            if (onEnd) onEnd();
+          };
+
+          rec.start();
+          this.isListening = true;
+          return true;
+        } catch(e) {
+          console.log("Failed to start speech:", e);
+          if (onError) onError(e.toString());
+          return false;
+        }
+      },
+      stop: function() {
+        if (this.recognition) {
+          try { this.recognition.stop(); } catch(e) {}
+          this.isListening = false;
+        }
+      }
+    };
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

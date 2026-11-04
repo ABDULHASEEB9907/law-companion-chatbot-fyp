@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "702911983175",
+    "project_id": "fitnessapp-159",
+    "storage_bucket": "fitnessapp-159.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:702911983175:android:52f9cad274d9cab4750b62",
+        "android_client_info": {
+          "package_name": "com.app.lawcompanionchatbot"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "702911983175-8jopd6ra21ri5cd1cl1il0sufu1g12i5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.lawcompanionchatbot",
+            "certificate_hash": "aeb64a5443cced605b209b65c17b0f961e10743a"
+          }
+        },
+        {
+          "client_id": "702911983175-csgjerng4r0k68f2d8a2spcage01nrm9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDyom-oLCiYEYc8zUwWu6HMFVl5v2x2Qzc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "702911983175-csgjerng4r0k68f2d8a2spcage01nrm9.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "702911983175-3ctvd7hrkkef2tlfp0hsjb4b19vgckec.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.app.lawcompanionchatbot"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
